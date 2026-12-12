@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #070712;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Vibrant studio mesh background */
+.bg-studio-mesh {
+  background-color: #070712;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(236, 72, 153, 0.16) 0px, transparent 45%),
+    radial-gradient(at 85% 15%, rgba(6, 182, 212, 0.16) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(124, 58, 237, 0.14) 0px, transparent 50%);
+}
+
+/* Glassmorphism panels */
+.glass-card {
+  background: linear-gradient(145deg, rgba(22, 22, 42, 0.82), rgba(13, 13, 28, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-card-hover {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8), 0 0 30px -10px rgba(236, 72, 153, 0.22);
+}
+
+/* Equalizer bar animation */
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq {
+  animation: eq-bounce 0.65s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float {
+  animation: float-slow 3.8s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  z-index: 100;
+  pointer-events: none;
+  animation: confetti-fall 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Piano key tactile shadows */
+.piano-white-key {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 82%, #dbe4f0 100%);
+  box-shadow: inset 0 -6px 0 #cbd5e1, 0 4px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.12s ease;
+}
+
+.piano-white-key:active,
+.piano-white-key.pressed {
+  transform: translateY(3px);
+  box-shadow: inset 0 -2px 0 #94a3b8, 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.piano-black-key {
+  background: linear-gradient(180deg, #27273f 0%, #11111e 75%, #090912 100%);
+  box-shadow: inset 0 -5px 0 #05050a, 0 6px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.12s ease;
+}
+
+.piano-black-key:active,
+.piano-black-key.pressed {
+  transform: translateY(2px);
+  box-shadow: inset 0 -2px 0 #05050a, 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 15, 30, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 72, 153, 0.45);
+}
