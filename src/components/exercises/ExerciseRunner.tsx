@@ -61,7 +61,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
 
   const currentQuestion = module.questions[currentIdx];
   const progressPercent = ((currentIdx + (answered ? 1 : 0)) / module.questions.length) * 100;
-  const outOfHearts = !progress.isPro && progress.hearts <= 0 && !finishedSummary;
+  const outOfHearts = !progress.isPro && progress.hearts <= 0 && !finishedSummary && !answered;
 
   const handleQuestionResult = (isCorrect: boolean, explanation: string) => {
     setAnswered(true);
