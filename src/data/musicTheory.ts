@@ -203,28 +203,28 @@ export const INSTRUMENTS: InstrumentMeta[] = [
     name: 'Piano Acústico',
     tagline: 'Cálido y equilibrado',
     isPro: false,
-    accent: 'from-cyan-400 to-blue-500',
+    accent: 'from-[#F5F3EE] to-[#C8C2B6]',
   },
   {
     id: 'neon-synth',
-    name: 'Synth Neón 80s',
-    tagline: 'Brillante y analógico',
+    name: 'Synth Analógico',
+    tagline: 'Brillante y atmosférico',
     isPro: true,
-    accent: 'from-fuchsia-500 to-pink-500',
+    accent: 'from-[#D6B370] to-[#B58E4A]',
   },
   {
     id: 'rhodes',
     name: 'Rhodes Lo-Fi',
     tagline: 'Suave tipo electric piano',
     isPro: true,
-    accent: 'from-amber-400 to-orange-500',
+    accent: 'from-[#C89D7C] to-[#9E7052]',
   },
   {
     id: 'retro-organ',
     name: 'Órgano Vintage',
     tagline: 'Armónicos profundos',
     isPro: true,
-    accent: 'from-emerald-400 to-teal-500',
+    accent: 'from-[#7BC4A4] to-[#4E9C7B]',
   },
 ];
 
@@ -236,11 +236,11 @@ export interface MusicianRank {
 }
 
 export const RANKS: MusicianRank[] = [
-  { name: 'Aprendiz del Ritmo', minXp: 0, maxXp: 250, badgeColor: 'from-sky-400 to-cyan-500' },
-  { name: 'Explorador Melódico', minXp: 250, maxXp: 700, badgeColor: 'from-emerald-400 to-teal-500' },
-  { name: 'Arreglista Creativo', minXp: 700, maxXp: 1500, badgeColor: 'from-violet-500 to-fuchsia-500' },
-  { name: 'Virtuoso del Oído', minXp: 1500, maxXp: 3000, badgeColor: 'from-amber-400 to-orange-500' },
-  { name: 'Maestro de Sonora', minXp: 3000, maxXp: 99999, badgeColor: 'from-pink-500 via-amber-400 to-cyan-400' },
+  { name: 'Aprendiz del Ritmo', minXp: 0, maxXp: 250, badgeColor: 'from-[#E8E4DA] to-[#C6C0B4]' },
+  { name: 'Explorador Melódico', minXp: 250, maxXp: 700, badgeColor: 'from-[#7BC4A4] to-[#4E9C7B]' },
+  { name: 'Arreglista Creativo', minXp: 700, maxXp: 1500, badgeColor: 'from-[#C89D7C] to-[#9E7052]' },
+  { name: 'Virtuoso del Oído', minXp: 1500, maxXp: 3000, badgeColor: 'from-[#E5C98E] to-[#C29B53]' },
+  { name: 'Maestro de Sonora', minXp: 3000, maxXp: 99999, badgeColor: 'from-[#F3DFA9] via-[#D6B370] to-[#A8823D]' },
 ];
 
 export function getRankForXp(xp: number): MusicianRank {

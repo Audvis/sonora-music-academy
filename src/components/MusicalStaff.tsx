@@ -51,17 +51,17 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
 
   const noteFill =
     status === 'correct'
-      ? '#34d399'
+      ? '#4ADE80'
       : status === 'wrong'
-      ? '#fb7185'
-      : '#22d3ee';
+      ? '#F87171'
+      : '#E5C98E';
 
   const glowColor =
     status === 'correct'
-      ? 'rgba(52, 211, 153, 0.55)'
+      ? 'rgba(74, 222, 128, 0.35)'
       : status === 'wrong'
-      ? 'rgba(251, 113, 133, 0.55)'
-      : 'rgba(34, 211, 238, 0.55)';
+      ? 'rgba(248, 113, 113, 0.35)'
+      : 'rgba(229, 201, 142, 0.35)';
 
   return (
     <div
@@ -75,8 +75,8 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
         }
       }}
       title={onReplay ? 'Haz clic para escuchar la nota' : undefined}
-      className={`relative mx-auto flex w-full max-w-md flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0c0c1c]/90 px-4 py-3 shadow-inner transition-all ${
-        onReplay ? 'cursor-pointer hover:border-cyan-400/40 hover:bg-[#101028]' : ''
+      className={`relative mx-auto flex w-full max-w-md flex-col items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0D0D10] px-5 py-4 shadow-inner transition-all ${
+        onReplay ? 'cursor-pointer hover:border-[#D6B370]/35 hover:bg-[#111115]' : ''
       }`}
     >
       <svg
@@ -86,7 +86,7 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
       >
         <defs>
           <filter id={filterId} x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feGaussianBlur stdDeviation="2.2" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -102,8 +102,8 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
             y1={y}
             x2="312"
             y2={y}
-            stroke="rgba(226, 232, 240, 0.34)"
-            strokeWidth="1.8"
+            stroke="rgba(245, 243, 238, 0.24)"
+            strokeWidth="1.5"
             strokeLinecap="round"
           />
         ))}
@@ -114,30 +114,29 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
           y1="56"
           x2="28"
           y2="136"
-          stroke="rgba(226, 232, 240, 0.45)"
-          strokeWidth="2.5"
+          stroke="rgba(245, 243, 238, 0.38)"
+          strokeWidth="2.2"
         />
         <line
           x1="312"
           y1="56"
           x2="312"
           y2="136"
-          stroke="rgba(226, 232, 240, 0.45)"
-          strokeWidth="2.5"
+          stroke="rgba(245, 243, 238, 0.38)"
+          strokeWidth="2.2"
         />
 
         {/* Stylized Treble Clef (Clave de Sol) */}
-        <g transform="translate(46, 20)" fill="none" stroke="#e2e8f0" strokeLinecap="round">
-          {/* Vertical spine */}
+        <g transform="translate(46, 20)" fill="none" stroke="#ECE8DF" strokeLinecap="round">
           <path
             d="M 22 14 C 31 12, 34 26, 24 44 C 12 64, 5 76, 5 94 C 5 113, 18 122, 30 118 C 42 114, 46 98, 37 88 C 28 79, 15 84, 15 95 C 15 103, 21 107, 26 105"
-            strokeWidth="3.2"
+            strokeWidth="3"
           />
           <path
             d="M 22 14 C 15 17, 16 32, 23 56 L 28 126 C 29 138, 21 143, 14 140 C 10 138, 9 133, 13 130"
-            strokeWidth="3"
+            strokeWidth="2.8"
           />
-          <circle cx="13" cy="133" r="3.4" fill="#e2e8f0" stroke="none" />
+          <circle cx="13" cy="133" r="3.2" fill="#ECE8DF" stroke="none" />
         </g>
 
         {/* Ledger lines */}
@@ -148,8 +147,8 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
             y1={ly}
             x2={noteX + 22}
             y2={ly}
-            stroke="rgba(226, 232, 240, 0.65)"
-            strokeWidth="2.2"
+            stroke="rgba(245, 243, 238, 0.55)"
+            strokeWidth="1.8"
             strokeLinecap="round"
           />
         ))}
@@ -160,9 +159,9 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
             x={noteX - 30}
             y={noteY + 8}
             fill={noteFill}
-            fontSize="28"
-            fontWeight="700"
-            style={{ filter: `drop-shadow(0 0 8px ${glowColor})` }}
+            fontSize="27"
+            fontWeight="600"
+            style={{ filter: `drop-shadow(0 0 4px ${glowColor})` }}
           >
             ♯
           </text>
@@ -175,7 +174,7 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
           x2={stemUp ? noteX + 10.5 : noteX - 10.5}
           y2={stemUp ? noteY - 46 : noteY + 46}
           stroke={noteFill}
-          strokeWidth="3"
+          strokeWidth="2.6"
           strokeLinecap="round"
         />
 
@@ -183,8 +182,8 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
         <ellipse
           cx={noteX}
           cy={noteY}
-          rx="12.5"
-          ry="9"
+          rx="12.2"
+          ry="8.8"
           transform={`rotate(-18 ${noteX} ${noteY})`}
           fill={noteFill}
           filter={`url(#${filterId})`}
@@ -193,21 +192,21 @@ export const MusicalStaff: React.FC<MusicalStaffProps> = ({
         <ellipse
           cx={noteX - 3}
           cy={noteY - 2}
-          rx="4"
-          ry="2.2"
+          rx="3.8"
+          ry="2"
           transform={`rotate(-18 ${noteX} ${noteY})`}
-          fill="rgba(255,255,255,0.45)"
+          fill="rgba(255,255,255,0.4)"
         />
       </svg>
 
       {showLabel && (
         <div
-          className={`-mt-2 rounded-full px-3 py-0.5 text-xs font-bold tracking-wide ${
+          className={`-mt-2 rounded-full border px-3 py-0.5 font-mono-num text-xs font-semibold tracking-wide ${
             status === 'correct'
-              ? 'bg-emerald-500/20 text-emerald-300'
+              ? 'border-emerald-400/30 bg-emerald-500/12 text-emerald-300'
               : status === 'wrong'
-              ? 'bg-rose-500/20 text-rose-300'
-              : 'bg-cyan-500/20 text-cyan-300'
+              ? 'border-rose-400/30 bg-rose-500/12 text-rose-300'
+              : 'border-[#D6B370]/30 bg-[#D6B370]/12 text-[#E5C98E]'
           }`}
         >
           {getNoteLabel(noteId, notation, true)}
@@ -258,17 +257,15 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
 
   const baseFill =
     status === 'correct'
-      ? '#34d399'
+      ? '#4ADE80'
       : status === 'wrong'
-      ? '#fbbf24'
-      : '#a78bfa';
+      ? '#D6B370'
+      : '#E5C98E';
 
   const baseGlow =
     status === 'correct'
-      ? 'rgba(52, 211, 153, 0.55)'
-      : status === 'wrong'
-      ? 'rgba(251, 191, 36, 0.55)'
-      : 'rgba(167, 139, 250, 0.55)';
+      ? 'rgba(74, 222, 128, 0.35)'
+      : 'rgba(214, 179, 112, 0.38)';
 
   return (
     <div
@@ -282,28 +279,28 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
         }
       }}
       title={onReplay ? 'Haz clic para escuchar la melodía completa' : undefined}
-      className={`animate-pop-in relative mx-auto flex w-full max-w-2xl flex-col items-center justify-center rounded-2xl border px-4 py-3.5 shadow-inner transition-all ${
+      className={`animate-pop-in relative mx-auto flex w-full max-w-2xl flex-col items-center justify-center rounded-2xl border px-5 py-4 shadow-inner transition-all ${
         status === 'correct'
-          ? 'border-emerald-400/35 bg-[#0c141d]/95'
+          ? 'border-emerald-400/25 bg-[#0D100F]'
           : status === 'wrong'
-          ? 'border-amber-400/35 bg-[#14111e]/95'
-          : 'border-white/10 bg-[#0c0c1c]/90'
-      } ${onReplay ? 'cursor-pointer hover:border-cyan-400/50' : ''}`}
+          ? 'border-[#D6B370]/30 bg-[#100F0D]'
+          : 'border-white/[0.08] bg-[#0D0D10]'
+      } ${onReplay ? 'cursor-pointer hover:border-[#D6B370]/45' : ''}`}
     >
       {title && (
         <div className="mb-1 flex w-full items-center justify-between gap-2 px-1">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+            className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
               status === 'correct'
-                ? 'bg-emerald-500/15 text-emerald-300'
+                ? 'text-emerald-400'
                 : status === 'wrong'
-                ? 'bg-amber-500/15 text-amber-300'
-                : 'bg-cyan-500/15 text-cyan-300'
+                ? 'text-[#D6B370]'
+                : 'text-zinc-300'
             }`}
           >
             {title}
           </span>
-          <span className="text-[11px] font-medium text-slate-400">
+          <span className="text-[11px] text-zinc-500">
             Haz clic en una nota para escucharla
           </span>
         </div>
@@ -319,8 +316,8 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
             .join(', ')}`}
         >
           <defs>
-            <filter id={filterId} x="-45%" y="-45%" width="190%" height="190%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <filter id={filterId} x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -336,8 +333,8 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
               y1={y}
               x2={rightBarX}
               y2={y}
-              stroke="rgba(226, 232, 240, 0.34)"
-              strokeWidth="1.8"
+              stroke="rgba(245, 243, 238, 0.24)"
+              strokeWidth="1.5"
               strokeLinecap="round"
             />
           ))}
@@ -348,8 +345,8 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
             y1="56"
             x2="24"
             y2="136"
-            stroke="rgba(226, 232, 240, 0.45)"
-            strokeWidth="2.5"
+            stroke="rgba(245, 243, 238, 0.38)"
+            strokeWidth="2.2"
           />
 
           {/* Final double bar line */}
@@ -358,29 +355,29 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
             y1="56"
             x2={rightBarX - 7}
             y2="136"
-            stroke="rgba(226, 232, 240, 0.45)"
-            strokeWidth="1.8"
+            stroke="rgba(245, 243, 238, 0.38)"
+            strokeWidth="1.5"
           />
           <line
             x1={rightBarX}
             y1="56"
             x2={rightBarX}
             y2="136"
-            stroke="rgba(226, 232, 240, 0.65)"
-            strokeWidth="4.2"
+            stroke="rgba(245, 243, 238, 0.62)"
+            strokeWidth="4"
           />
 
           {/* Stylized Treble Clef (Clave de Sol) */}
-          <g transform="translate(40, 20)" fill="none" stroke="#e2e8f0" strokeLinecap="round">
+          <g transform="translate(40, 20)" fill="none" stroke="#ECE8DF" strokeLinecap="round">
             <path
               d="M 22 14 C 31 12, 34 26, 24 44 C 12 64, 5 76, 5 94 C 5 113, 18 122, 30 118 C 42 114, 46 98, 37 88 C 28 79, 15 84, 15 95 C 15 103, 21 107, 26 105"
-              strokeWidth="3.2"
+              strokeWidth="3"
             />
             <path
               d="M 22 14 C 15 17, 16 32, 23 56 L 28 126 C 29 138, 21 143, 14 140 C 10 138, 9 133, 13 130"
-              strokeWidth="3"
+              strokeWidth="2.8"
             />
-            <circle cx="13" cy="133" r="3.4" fill="#e2e8f0" stroke="none" />
+            <circle cx="13" cy="133" r="3.2" fill="#ECE8DF" stroke="none" />
           </g>
 
           {/* Melody Notes */}
@@ -392,8 +389,8 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
             const stemUp = step < 6;
             const ledgerLines = getLedgerLines(step);
             const isActive = activeIndex === idx;
-            const fill = isActive ? '#22d3ee' : baseFill;
-            const glow = isActive ? 'rgba(34, 211, 238, 0.75)' : baseGlow;
+            const fill = isActive ? '#FAF8F4' : baseFill;
+            const glow = isActive ? 'rgba(245, 243, 238, 0.55)' : baseGlow;
             const label = getNoteLabel(noteId, notation, true);
 
             return (
@@ -421,10 +418,10 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
                   <circle
                     cx={noteX}
                     cy={noteY}
-                    r="21"
-                    fill="rgba(34, 211, 238, 0.18)"
-                    stroke="rgba(34, 211, 238, 0.6)"
-                    strokeWidth="1.5"
+                    r="20"
+                    fill="rgba(229, 201, 142, 0.16)"
+                    stroke="rgba(229, 201, 142, 0.65)"
+                    strokeWidth="1.25"
                   />
                 )}
 
@@ -436,8 +433,8 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
                     y1={ly}
                     x2={noteX + 20}
                     y2={ly}
-                    stroke="rgba(226, 232, 240, 0.65)"
-                    strokeWidth="2.2"
+                    stroke="rgba(245, 243, 238, 0.55)"
+                    strokeWidth="1.8"
                     strokeLinecap="round"
                   />
                 ))}
@@ -448,9 +445,9 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
                     x={noteX - 28}
                     y={noteY + 8}
                     fill={fill}
-                    fontSize="25"
-                    fontWeight="700"
-                    style={{ filter: `drop-shadow(0 0 6px ${glow})` }}
+                    fontSize="24"
+                    fontWeight="600"
+                    style={{ filter: `drop-shadow(0 0 4px ${glow})` }}
                   >
                     ♯
                   </text>
@@ -463,7 +460,7 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
                   x2={stemUp ? noteX + 9.5 : noteX - 9.5}
                   y2={stemUp ? noteY - 44 : noteY + 44}
                   stroke={fill}
-                  strokeWidth="2.8"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                 />
 
@@ -471,8 +468,8 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
                 <ellipse
                   cx={noteX}
                   cy={noteY}
-                  rx="11.5"
-                  ry="8.3"
+                  rx="11.2"
+                  ry="8.1"
                   transform={`rotate(-18 ${noteX} ${noteY})`}
                   fill={fill}
                   filter={`url(#${filterId})`}
@@ -480,12 +477,12 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
 
                 {/* Inner shine */}
                 <ellipse
-                  cx={noteX - 2.8}
-                  cy={noteY - 1.8}
-                  rx="3.6"
-                  ry="2"
+                  cx={noteX - 2.6}
+                  cy={noteY - 1.6}
+                  rx="3.4"
+                  ry="1.8"
                   transform={`rotate(-18 ${noteX} ${noteY})`}
-                  fill="rgba(255,255,255,0.45)"
+                  fill="rgba(255,255,255,0.38)"
                 />
 
                 {/* Note label below staff */}
@@ -493,9 +490,9 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
                   x={noteX}
                   y={196}
                   textAnchor="middle"
-                  fill={isActive ? '#67e8f9' : '#cbd5e1'}
-                  fontSize="13"
-                  fontWeight={isActive ? '800' : '700'}
+                  fill={isActive ? '#F5F3EE' : '#A1A1AA'}
+                  fontSize="12.5"
+                  fontWeight={isActive ? '700' : '600'}
                 >
                   {label}
                 </text>

@@ -46,7 +46,7 @@ export function App() {
   };
 
   return (
-    <div className="bg-studio-mesh flex min-h-screen flex-col text-white">
+    <div className="bg-studio-mesh flex min-h-screen flex-col text-[#F5F3EE]">
       <Navbar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
@@ -56,7 +56,7 @@ export function App() {
         onOpenUpgrade={() => openUpgrade()}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         {activeModule ? (
           <ExerciseRunner
             module={activeModule}
@@ -113,13 +113,17 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-white/6 bg-[#06060f]/70 py-5 text-center text-xs text-slate-500">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
+      <footer className="relative z-10 border-t border-white/[0.06] bg-[#09090B]/80 py-6 text-xs text-zinc-500">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
           <span>
-            <strong className="font-display text-slate-300">SONORA</strong> — Academia
-            Interactiva de Música • Audio sintetizado en vivo con Web Audio API
+            <strong className="font-display text-sm font-medium tracking-tight text-zinc-300">
+              Sonora
+            </strong>{' '}
+            — Academia Interactiva de Música · Audio sintetizado en vivo
           </span>
-          <span>Notación actual: {progress.notation === 'solfege' ? 'Do-Re-Mi' : 'C-D-E'}</span>
+          <span className="font-mono-num text-[11px] text-zinc-500">
+            Notación: {progress.notation === 'solfege' ? 'Do · Re · Mi' : 'C · D · E'}
+          </span>
         </div>
       </footer>
 

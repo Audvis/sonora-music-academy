@@ -116,34 +116,34 @@ export const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
     let extraClass = '';
     if (isCorrect) {
       extraClass = isBlack
-        ? '!bg-gradient-to-b !from-emerald-400 !to-emerald-600 ring-2 ring-emerald-300 shadow-[0_0_20px_rgba(52,211,153,0.75)]'
-        : '!bg-gradient-to-b !from-emerald-200 !to-emerald-400 ring-2 ring-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.65)]';
+        ? '!bg-gradient-to-b !from-emerald-400 !to-emerald-600 ring-1 ring-emerald-300/80'
+        : '!bg-gradient-to-b !from-emerald-100 !to-emerald-300 ring-1 ring-emerald-400/70';
     } else if (isWrong) {
       extraClass = isBlack
-        ? '!bg-gradient-to-b !from-rose-500 !to-rose-700 ring-2 ring-rose-300 shadow-[0_0_20px_rgba(251,113,133,0.75)]'
-        : '!bg-gradient-to-b !from-rose-200 !to-rose-400 ring-2 ring-rose-400 shadow-[0_0_20px_rgba(251,113,133,0.65)]';
+        ? '!bg-gradient-to-b !from-rose-400 !to-rose-600 ring-1 ring-rose-300/80'
+        : '!bg-gradient-to-b !from-rose-100 !to-rose-300 ring-1 ring-rose-400/70';
     } else if (isSelected) {
       extraClass = isBlack
-        ? '!bg-gradient-to-b !from-fuchsia-400 !to-purple-600 ring-2 ring-fuchsia-300 shadow-[0_0_18px_rgba(232,121,249,0.75)]'
-        : '!bg-gradient-to-b !from-fuchsia-200 !to-fuchsia-400 ring-2 ring-fuchsia-400 shadow-[0_0_18px_rgba(232,121,249,0.6)]';
+        ? '!bg-gradient-to-b !from-[#E5C98E] !to-[#B58E4A] !text-[#0B0B0D] ring-1 ring-[#F3DFB0]/80'
+        : '!bg-gradient-to-b !from-[#F6E9CB] !to-[#DFBF7F] ring-1 ring-[#D6B370]';
     } else if (isPressed) {
       extraClass = isBlack
-        ? '!bg-gradient-to-b !from-cyan-400 !to-blue-600 shadow-[0_0_18px_rgba(34,211,238,0.85)]'
-        : '!bg-gradient-to-b !from-cyan-100 !to-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.7)]';
+        ? '!bg-gradient-to-b !from-[#E5C98E] !to-[#C29B53] !text-[#0B0B0D]'
+        : '!bg-gradient-to-b !from-[#F8EED8] !to-[#E2C383]';
     }
 
     return { isPressed, isInScale, isSelected, isCorrect, isWrong, extraClass };
   };
 
   return (
-    <div className="w-full overflow-x-auto pb-2">
+    <div className="w-full overflow-x-auto pb-1">
       <div
-        className={`relative mx-auto select-none rounded-2xl border border-white/12 bg-[#0b0b18] p-2.5 shadow-[0_20px_45px_rgba(0,0,0,0.65)] ${
+        className={`relative mx-auto select-none rounded-2xl border border-white/[0.08] bg-[#0B0B0E] p-3 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.9)] ${
           whiteKeys.length > 11 ? 'min-w-[640px]' : 'min-w-[420px] max-w-2xl'
         }`}
       >
-        {/* Top studio velvet strip */}
-        <div className="mb-1.5 h-1.5 w-full rounded-full bg-gradient-to-r from-fuchsia-500/70 via-cyan-400/70 to-amber-400/70 opacity-80" />
+        {/* Classic concert grand burgundy felt strip */}
+        <div className="mb-1.5 h-[5px] w-full rounded-full bg-gradient-to-r from-[#45171D] via-[#7A2430] to-[#45171D]" />
 
         <div className={`relative w-full ${compact ? 'h-36 sm:h-40' : 'h-44 sm:h-52'}`}>
           {/* White keys */}
@@ -163,18 +163,18 @@ export const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
                     e.preventDefault();
                     triggerNote(note.id);
                   }}
-                  className={`piano-white-key relative flex flex-1 flex-col items-center justify-end rounded-b-xl pb-2.5 text-slate-800 focus:outline-none ${
+                  className={`piano-white-key relative flex flex-1 flex-col items-center justify-end rounded-b-lg pb-2.5 text-zinc-700 focus:outline-none ${
                     state.isPressed ? 'pressed' : ''
                   } ${state.extraClass}`}
                 >
                   {state.isInScale && (
-                    <span className="mb-1.5 h-2.5 w-2.5 rounded-full bg-cyan-500 shadow-[0_0_8px_#06b6d4]" />
+                    <span className="mb-1.5 h-2 w-2 rounded-full bg-[#B58E4A]" />
                   )}
-                  <span className="text-[11px] font-extrabold tracking-tight sm:text-xs">
+                  <span className="text-[11px] font-semibold tracking-tight sm:text-xs">
                     {getNoteLabel(note.id, notation)}
                   </span>
                   {showKeyBindings && note.keyBinding && (
-                    <span className="mt-0.5 rounded bg-slate-900/15 px-1 text-[9px] font-bold text-slate-600">
+                    <span className="mt-0.5 rounded bg-zinc-900/10 px-1 font-mono-num text-[9px] font-medium text-zinc-500">
                       {note.keyBinding}
                     </span>
                   )}
@@ -205,18 +205,18 @@ export const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
                   left: `calc(${leftPercent}% - ${blackKeyWidthPercent / 2}%)`,
                   width: `${blackKeyWidthPercent}%`,
                 }}
-                className={`piano-black-key absolute top-0 z-10 flex h-[60%] flex-col items-center justify-end rounded-b-lg pb-2 text-slate-200 focus:outline-none ${
+                className={`piano-black-key absolute top-0 z-10 flex h-[60%] flex-col items-center justify-end rounded-b-md pb-2 text-zinc-300 focus:outline-none ${
                   state.isPressed ? 'pressed' : ''
                 } ${state.extraClass}`}
               >
                 {state.isInScale && (
-                  <span className="mb-1 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+                  <span className="mb-1 h-1.5 w-1.5 rounded-full bg-[#E5C98E]" />
                 )}
-                <span className="text-[9px] font-bold tracking-tight sm:text-[10px]">
+                <span className="text-[9px] font-medium tracking-tight sm:text-[10px]">
                   {getNoteLabel(note.id, notation)}
                 </span>
                 {showKeyBindings && note.keyBinding && (
-                  <span className="mt-0.5 text-[8px] font-semibold text-slate-400">
+                  <span className="mt-0.5 font-mono-num text-[8px] text-zinc-500">
                     {note.keyBinding}
                   </span>
                 )}

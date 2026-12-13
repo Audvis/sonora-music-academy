@@ -4,7 +4,7 @@ interface ConfettiBurstProps {
   active: boolean;
 }
 
-const COLORS = ['#ec4899', '#22d3ee', '#fbbf24', '#34d399', '#a855f7', '#fb7185'];
+const COLORS = ['#D6B370', '#F5F3EE', '#E5C98E', '#6BB896', '#C89D7C', '#B58E4A'];
 
 export const ConfettiBurst: React.FC<ConfettiBurstProps> = ({ active }) => {
   const pieces = useMemo(

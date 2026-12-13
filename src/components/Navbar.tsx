@@ -40,38 +40,37 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/8 bg-[#070712]/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
-        {/* Logo */}
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B0B0D]/85 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        {/* Brand Wordmark */}
         <button
           type="button"
           onClick={() => onSelectTab('learn')}
-          className="group flex shrink-0 items-center gap-2 focus:outline-none sm:gap-2.5"
+          className="group flex shrink-0 items-center gap-3 focus:outline-none"
         >
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 via-purple-600 to-cyan-400 shadow-lg shadow-fuchsia-500/30 transition group-hover:scale-105 sm:h-10 sm:w-10">
-            <Music2 className="h-5 w-5 text-white" />
-            <span className="absolute -right-1 -top-1 flex h-3 w-3">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-75" />
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-cyan-400" />
-            </span>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6B370]/30 bg-[#151412] text-[#D6B370] transition duration-200 group-hover:border-[#D6B370]/55 group-hover:bg-[#1B1915]">
+            <Music2 className="h-[18px] w-[18px]" strokeWidth={1.8} />
           </div>
           <div className="text-left">
-            <div className="flex items-center gap-1 font-display text-lg font-black tracking-tight text-white sm:gap-1.5 sm:text-xl">
-              SONORA
+            <div className="flex items-center gap-2 font-display text-xl font-medium tracking-tight text-[#F5F3EE]">
+              Sonora
               {progress.isPro && (
-                <span className="rounded-md bg-gradient-to-r from-amber-300 to-orange-400 px-1.5 py-0.5 text-[10px] font-black text-slate-950">
-                  PRO
+                <span className="rounded-full border border-[#D6B370]/35 bg-[#D6B370]/12 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E5C98E]">
+                  Pro
                 </span>
               )}
             </div>
-            <div className="hidden text-[10px] font-semibold uppercase tracking-widest text-slate-400 sm:block">
-              Academia Interactiva
+            <div className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500 sm:block">
+              Academia Musical
             </div>
           </div>
         </button>
 
         {/* Center Nav Tabs (Desktop) */}
-        <nav className="hidden items-center gap-1 rounded-2xl border border-white/8 bg-white/[0.03] p-1 lg:flex">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden items-center gap-0.5 rounded-full border border-white/[0.07] bg-white/[0.025] p-1 lg:flex"
+        >
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
@@ -79,58 +78,62 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all ${
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-medium transition-all ${
                   active
                     ? item.id === 'pricing'
-                      ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md shadow-amber-500/20'
-                      : 'bg-white/12 text-white shadow-inner'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                      ? 'bg-[#D6B370] font-semibold text-[#0B0B0D]'
+                      : 'bg-[#F5F3EE] font-semibold text-[#0B0B0D]'
+                    : 'text-zinc-400 hover:text-[#F5F3EE]'
                 }`}
               >
-                {item.icon}
+                <span className={active ? 'opacity-90' : 'opacity-70'}>{item.icon}</span>
                 {item.label}
               </button>
             );
           })}
         </nav>
 
-        {/* Right Gamification & Controls */}
+        {/* Right Controls & Stats */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Streak */}
-          <div
-            className="hidden items-center gap-1 rounded-xl border border-orange-500/25 bg-orange-500/10 px-2.5 py-1.5 text-xs font-extrabold text-orange-300 sm:flex"
-            title="Racha de días"
-          >
-            <Flame className="h-3.5 w-3.5 fill-orange-400 text-orange-400" />
-            {progress.streak}
+          {/* Compact Stat Cluster */}
+          <div className="hidden items-center divide-x divide-white/[0.07] rounded-full border border-white/[0.07] bg-white/[0.025] px-1 py-1 text-xs sm:flex">
+            <div
+              className="flex items-center gap-1.5 px-2.5 text-zinc-300"
+              title="Racha de días"
+            >
+              <Flame className="h-3.5 w-3.5 text-[#D6B370]" />
+              <span className="font-mono-num font-medium">{progress.streak}</span>
+            </div>
+            <div
+              className="flex items-center gap-1.5 px-2.5 text-zinc-200"
+              title="Experiencia total"
+            >
+              <Zap className="h-3.5 w-3.5 text-[#D6B370]" />
+              <span className="font-mono-num font-medium">{progress.xp}</span>
+              <span className="text-[10px] text-zinc-500">XP</span>
+            </div>
+            <div
+              className="flex items-center gap-1.5 px-2.5 text-zinc-300"
+              title={progress.isPro ? 'Vidas ilimitadas PRO' : 'Vidas disponibles'}
+            >
+              {progress.isPro ? (
+                <InfinityIcon className="h-3.5 w-3.5 text-[#D6B370]" />
+              ) : (
+                <>
+                  <Heart className="h-3.5 w-3.5 fill-rose-400/80 text-rose-400" />
+                  <span className="font-mono-num font-medium">{progress.hearts}</span>
+                </>
+              )}
+            </div>
           </div>
 
-          {/* XP */}
+          {/* Mobile XP pill */}
           <div
-            className="flex items-center gap-1 rounded-xl border border-cyan-500/25 bg-cyan-500/10 px-2 py-1.5 text-[11px] font-extrabold text-cyan-300 sm:px-2.5 sm:text-xs"
+            className="flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 sm:hidden"
             title="Experiencia total"
           >
-            <Zap className="h-3.5 w-3.5 fill-cyan-400 text-cyan-400" />
-            <span>{progress.xp}</span>
-            <span className="hidden xs:inline sm:inline">XP</span>
-          </div>
-
-          {/* Hearts / Pro */}
-          <div
-            className="hidden items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-extrabold sm:flex"
-            title={progress.isPro ? 'Vidas ilimitadas PRO' : 'Vidas disponibles'}
-          >
-            {progress.isPro ? (
-              <>
-                <InfinityIcon className="h-3.5 w-3.5 text-amber-400" />
-                <span className="text-amber-300">PRO</span>
-              </>
-            ) : (
-              <>
-                <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
-                <span className="text-rose-200">{progress.hearts}</span>
-              </>
-            )}
+            <Zap className="h-3 w-3 text-[#D6B370]" />
+            <span className="font-mono-num">{progress.xp}</span>
           </div>
 
           {/* Notation Switcher */}
@@ -138,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onToggleNotation}
             title="Cambiar notación musical (Do-Re-Mi / C-D-E)"
-            className="rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-cyan-400/40 hover:bg-white/10 sm:px-2.5 sm:text-xs"
+            className="btn-ghost rounded-full px-3 py-1.5 font-mono-num text-[11px] font-medium"
           >
             {progress.notation === 'solfege' ? 'Do·Re' : 'C·D·E'}
           </button>
@@ -148,16 +151,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onToggleMute}
             title={progress.muted ? 'Activar sonido' : 'Silenciar'}
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition ${
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
               progress.muted
-                ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
-                : 'border-white/10 bg-white/5 text-slate-200 hover:bg-white/10'
+                ? 'border-rose-400/30 bg-rose-500/10 text-rose-300'
+                : 'border-white/[0.09] bg-white/[0.04] text-zinc-300 hover:border-white/[0.16] hover:text-[#F5F3EE]'
             }`}
           >
             {progress.muted ? (
-              <VolumeX className="h-4 w-4" />
+              <VolumeX className="h-3.5 w-3.5" />
             ) : (
-              <Volume2 className="h-4 w-4" />
+              <Volume2 className="h-3.5 w-3.5" />
             )}
           </button>
 
@@ -166,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenUpgrade}
-              className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-500 px-3.5 py-1.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 md:inline-flex"
+              className="btn-champagne hidden items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold md:inline-flex"
             >
               <Crown className="h-3.5 w-3.5" />
               Hazte PRO
@@ -176,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Mobile Horizontal Nav Strip */}
-      <div className="grid grid-cols-5 border-t border-white/6 bg-[#0a0a18]/90 px-1 py-1.5 lg:hidden">
+      <div className="grid grid-cols-5 border-t border-white/[0.06] bg-[#0B0B0D]/95 px-2 py-1.5 lg:hidden">
         {navItems.map((item) => {
           const active = activeTab === item.id;
           return (
@@ -184,8 +187,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[10px] font-bold transition ${
-                active ? 'bg-white/10 text-cyan-300' : 'text-slate-400'
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[10px] font-medium transition ${
+                active ? 'bg-white/[0.08] text-[#E5C98E]' : 'text-zinc-500 hover:text-zinc-300'
               }`}
             >
               {item.icon}

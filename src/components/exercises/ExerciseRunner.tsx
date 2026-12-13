@@ -115,26 +115,26 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   if (outOfHearts) {
     return (
       <div className="mx-auto max-w-xl py-8">
-        <div className="glass-card animate-pop-in flex flex-col items-center rounded-3xl p-8 text-center">
-          <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-rose-500/20 text-rose-400">
-            <Heart className="h-10 w-10" />
+        <div className="glass-card animate-pop-in flex flex-col items-center rounded-3xl p-8 text-center sm:p-10">
+          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-rose-400/25 bg-rose-500/10 text-rose-400">
+            <Heart className="h-7 w-7" />
           </div>
-          <h2 className="font-display text-2xl font-black text-white">
-            ¡Te quedaste sin vidas!
+          <h2 className="font-display text-3xl font-medium text-[#F5F3EE]">
+            Te quedaste sin vidas
           </h2>
-          <p className="mt-2 max-w-md text-sm text-slate-300">
-            En el plan gratuito tienes 5 vidas por sesión. Pásate a{' '}
-            <span className="font-bold text-amber-300">Sonora PRO</span> para disfrutar
-            vidas ilimitadas, o recarga tus vidas ahora para seguir practicando.
+          <p className="mt-2.5 max-w-md text-sm leading-relaxed text-zinc-400">
+            En el plan gratuito cuentas con 5 vidas por sesión. Activa{' '}
+            <span className="font-medium text-[#E5C98E]">Sonora PRO</span> para practicar
+            sin límites, o recarga tus vidas ahora para continuar.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() =>
                 onOpenUpgrade('Desbloquea vidas ilimitadas y practica sin pausas con Sonora PRO.')
               }
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-500 px-6 py-3 text-sm font-black text-slate-950 shadow-lg shadow-amber-500/25 transition hover:brightness-110"
+              className="btn-champagne inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
             >
               <Crown className="h-4 w-4" />
               Vidas ilimitadas con PRO
@@ -142,15 +142,15 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
             <button
               type="button"
               onClick={onRefillHearts}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="btn-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
             >
               <Heart className="h-4 w-4 text-rose-400" />
-              Recargar 5 vidas (Gratis Demo)
+              Recargar 5 vidas
             </button>
             <button
               type="button"
               onClick={onExit}
-              className="w-full pt-2 text-xs font-medium text-slate-400 hover:text-white"
+              className="w-full pt-2 text-xs font-medium text-zinc-500 transition hover:text-zinc-200"
             >
               Volver al mapa de niveles
             </button>
@@ -165,30 +165,28 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     return (
       <div className="mx-auto max-w-2xl py-6">
         <ConfettiBurst active={true} />
-        <div className="glass-card animate-pop-in relative overflow-hidden rounded-3xl p-8 text-center">
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-fuchsia-500/25 blur-3xl" />
-
-          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-fuchsia-500 text-slate-950 shadow-xl shadow-amber-500/30">
-            <Trophy className="h-10 w-10" />
+        <div className="glass-card animate-pop-in relative overflow-hidden rounded-3xl p-8 text-center sm:p-10">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D6B370]/35 bg-[#D6B370]/12 text-[#E5C98E]">
+            <Trophy className="h-7 w-7" />
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B370]">
             <Sparkles className="h-3.5 w-3.5" />
-            ¡Módulo Completado!
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-black text-white">
+            Módulo completado
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-medium text-[#F5F3EE] sm:text-4xl">
             {module.title}
           </h2>
 
           {/* Stars */}
-          <div className="my-5 flex items-center justify-center gap-3">
+          <div className="my-6 flex items-center justify-center gap-3">
             {[1, 2, 3].map((starNum) => (
               <Star
                 key={starNum}
-                className={`h-12 w-12 transition-all duration-500 ${
+                className={`h-10 w-10 transition-all duration-500 ${
                   starNum <= finishedSummary.stars
-                    ? 'scale-110 fill-amber-400 text-amber-400 drop-shadow-[0_0_14px_rgba(251,191,36,0.75)]'
-                    : 'text-slate-700'
+                    ? 'scale-105 fill-[#D6B370] text-[#D6B370]'
+                    : 'text-zinc-800'
                 }`}
               />
             ))}
@@ -196,21 +194,27 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
 
           {/* Metrics Grid */}
           <div className="mx-auto grid max-w-md grid-cols-3 gap-3">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-              <div className="text-xs text-slate-400">Precisión</div>
-              <div className="mt-1 font-display text-2xl font-black text-emerald-400">
+            <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                Precisión
+              </div>
+              <div className="mt-1 font-mono-num text-2xl font-semibold text-emerald-400">
                 {finishedSummary.accuracy}%
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-              <div className="text-xs text-slate-400">XP Ganado</div>
-              <div className="mt-1 font-display text-2xl font-black text-cyan-300">
+            <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                XP Ganado
+              </div>
+              <div className="mt-1 font-mono-num text-2xl font-semibold text-[#E5C98E]">
                 +{finishedSummary.earnedXp}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-              <div className="text-xs text-slate-400">Aciertos</div>
-              <div className="mt-1 font-display text-2xl font-black text-fuchsia-300">
+            <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                Aciertos
+              </div>
+              <div className="mt-1 font-mono-num text-2xl font-semibold text-[#F5F3EE]">
                 {correctCount}/{module.questions.length}
               </div>
             </div>
@@ -220,7 +224,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+              className="btn-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
             >
               <RotateCcw className="h-4 w-4" />
               Repetir ejercicio
@@ -228,7 +232,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
             <button
               type="button"
               onClick={onExit}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 px-7 py-3 text-sm font-black text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+              className="btn-ivory inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
             >
               Continuar aprendiendo
               <ArrowRight className="h-4 w-4" />
@@ -242,30 +246,30 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   return (
     <div className="mx-auto max-w-4xl">
       {/* Top Exercise Bar */}
-      <div className="mb-5 flex items-center gap-3 sm:gap-4">
+      <div className="mb-6 flex items-center gap-3 sm:gap-4">
         <button
           type="button"
           onClick={() => {
             soundEngine.clearScheduled();
             onExit();
           }}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className="btn-ghost flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
           title="Salir del ejercicio"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
 
-        {/* Animated Progress Bar */}
+        {/* Progress Bar */}
         <div className="flex-1">
-          <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-400">
-            <span className="truncate">{module.title}</span>
-            <span>
+          <div className="mb-1.5 flex items-center justify-between text-xs">
+            <span className="truncate font-medium text-zinc-300">{module.title}</span>
+            <span className="font-mono-num text-zinc-500">
               {currentIdx + 1} / {module.questions.length}
             </span>
           </div>
-          <div className="h-3 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-amber-400 transition-all duration-500"
+              className="h-full rounded-full bg-[#D6B370] transition-all duration-500"
               style={{ width: `${Math.max(8, progressPercent)}%` }}
             />
           </div>
@@ -273,30 +277,30 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
 
         {/* Combo Indicator */}
         {combo >= 2 && (
-          <div className="animate-pop-in hidden items-center gap-1 rounded-xl border border-orange-400/40 bg-orange-500/20 px-3 py-1.5 text-xs font-black text-orange-300 sm:inline-flex">
-            <Flame className="h-4 w-4 fill-orange-400 text-orange-400" />
+          <div className="animate-pop-in hidden items-center gap-1 rounded-full border border-[#D6B370]/35 bg-[#D6B370]/12 px-3 py-1 font-mono-num text-xs font-semibold text-[#E5C98E] sm:inline-flex">
+            <Flame className="h-3.5 w-3.5 text-[#D6B370]" />
             x{combo}
           </div>
         )}
 
         {/* Hearts / Pro Infinity */}
-        <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-bold">
+        <div className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium">
           {progress.isPro ? (
             <>
-              <InfinityIcon className="h-4 w-4 text-amber-400" />
-              <span className="text-xs font-black text-amber-300">PRO</span>
+              <InfinityIcon className="h-3.5 w-3.5 text-[#D6B370]" />
+              <span className="font-semibold text-[#E5C98E]">PRO</span>
             </>
           ) : (
             <>
-              <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
-              <span className="text-rose-200">{progress.hearts}</span>
+              <Heart className="h-3.5 w-3.5 fill-rose-400/80 text-rose-400" />
+              <span className="font-mono-num text-zinc-200">{progress.hearts}</span>
             </>
           )}
         </div>
       </div>
 
       {/* Main Exercise Arena Card */}
-      <div className="glass-card rounded-3xl p-5 sm:p-8">
+      <div className="glass-card rounded-3xl p-6 sm:p-9">
         {currentQuestion.kind === 'staff' && (
           <StaffNoteExercise
             question={currentQuestion}
@@ -343,31 +347,31 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
         {/* Feedback Footer Banner */}
         {answered && lastResult && (
           <div
-            className={`animate-pop-in mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center ${
+            className={`animate-pop-in mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:px-5 ${
               lastResult.isCorrect
-                ? 'border-emerald-400/40 bg-emerald-500/15'
-                : 'border-rose-400/40 bg-rose-500/15'
+                ? 'border-emerald-400/25 bg-emerald-500/[0.08]'
+                : 'border-rose-400/25 bg-rose-500/[0.08]'
             }`}
           >
             <div className="flex items-start gap-3">
               {lastResult.isCorrect ? (
-                <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
               ) : (
-                <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-rose-400" />
+                <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
               )}
               <div>
                 <div
-                  className={`font-display text-base font-black ${
+                  className={`font-display text-lg font-medium ${
                     lastResult.isCorrect ? 'text-emerald-300' : 'text-rose-300'
                   }`}
                 >
                   {lastResult.isCorrect
                     ? combo >= 2
-                      ? `¡Brutal! Racha x${combo} (+${combo * 5} XP extra)`
-                      : '¡Excelente oído y precisión!'
-                    : '¡Buen intento! Aprende de esta nota:'}
+                      ? `Excelente — Racha x${combo} (+${combo * 5} XP extra)`
+                      : 'Excelente oído y precisión'
+                    : 'Buen intento — observa el detalle'}
                 </div>
-                <p className="mt-0.5 text-sm text-slate-200">
+                <p className="mt-0.5 text-sm text-zinc-300">
                   {lastResult.explanation}
                 </p>
               </div>
@@ -376,11 +380,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
             <button
               type="button"
               onClick={handleNext}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-black shadow-lg transition hover:brightness-110 active:scale-95 ${
-                lastResult.isCorrect
-                  ? 'bg-emerald-400 text-slate-950'
-                  : 'bg-white text-slate-950'
-              }`}
+              className="btn-ivory inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
             >
               {currentIdx + 1 < module.questions.length ? 'Siguiente' : 'Ver resultados'}
               <ArrowRight className="h-4 w-4" />

@@ -206,8 +206,8 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
       const isPerfect = bestDiffMs <= 105;
       setHitFeedback({
         id: Date.now(),
-        label: isPerfect ? '¡PERFECTO!' : '¡BIEN!',
-        color: isPerfect ? 'text-emerald-300' : 'text-cyan-300',
+        label: isPerfect ? 'PERFECTO' : 'BIEN',
+        color: isPerfect ? 'text-emerald-400' : 'text-[#E5C98E]',
       });
     } else {
       extraTapsRef.current += 1;
@@ -233,27 +233,27 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
   }, [phase, handlePadTap]);
 
   return (
-    <div className="flex flex-col items-center gap-5">
+    <div className="flex flex-col items-center gap-6">
       <div className="text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+        <span className="inline-flex items-center gap-1.5 font-mono-num text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B370]">
           <Drum className="h-3.5 w-3.5" />
-          Ritmo en Vivo • {question.bpm} BPM
+          Ritmo en Vivo · {question.bpm} BPM
         </span>
-        <h2 className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
+        <h2 className="mt-2 font-display text-2xl font-medium text-[#F5F3EE] sm:text-3xl">
           {question.title}
         </h2>
-        <p className="mt-1 text-sm text-slate-300">{question.prompt}</p>
+        <p className="mt-1.5 text-sm text-zinc-400">{question.prompt}</p>
       </div>
 
       {/* Visual 4-Beat Timeline Track */}
-      <div className="w-full max-w-xl rounded-2xl border border-white/10 bg-[#0b0b1c]/95 p-5 shadow-inner">
-        <div className="mb-3 flex items-center justify-between text-xs font-bold text-slate-400">
-          <span>Compás 4/4</span>
-          <span className="text-cyan-300">
+      <div className="w-full max-w-xl rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-5 shadow-inner">
+        <div className="mb-3 flex items-center justify-between text-xs">
+          <span className="font-mono-num text-zinc-500">Compás 4/4</span>
+          <span className="font-medium text-[#E5C98E]">
             {phase === 'countin'
               ? `Prepárate... ${countInBeat}`
               : phase === 'playing'
-              ? '¡AHORA! Golpea en los puntos brillantes'
+              ? 'Ahora — golpea en cada pulso marcado'
               : phase === 'demo'
               ? 'Escuchando ejemplo...'
               : `${question.targetBeats.length} golpes objetivo`}
@@ -261,7 +261,7 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
         </div>
 
         {/* Beat Timeline */}
-        <div className="relative h-24 w-full rounded-xl border border-white/8 bg-[#121229] px-4">
+        <div className="relative h-24 w-full rounded-xl border border-white/[0.07] bg-[#131317] px-4">
           {/* Grid lines for 4 beats + half beats */}
           {[0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5].map((b) => {
             const left = `${(b / question.totalBeats) * 100}%`;
@@ -272,12 +272,12 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
                 style={{ left }}
                 className={`absolute top-0 bottom-0 ${
                   isMain
-                    ? 'w-[1.5px] bg-white/15'
-                    : 'w-[1px] border-l border-dashed border-white/8'
+                    ? 'w-[1px] bg-white/[0.12]'
+                    : 'w-[1px] border-l border-dashed border-white/[0.06]'
                 }`}
               >
                 {isMain && (
-                  <span className="absolute -bottom-5 -translate-x-1/2 text-[11px] font-bold text-slate-400">
+                  <span className="absolute -bottom-5 -translate-x-1/2 font-mono-num text-[11px] text-zinc-500">
                     {b + 1}
                   </span>
                 )}
@@ -285,7 +285,7 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
             );
           })}
 
-          {/* Target Beat Orbs */}
+          {/* Target Beat Nodes */}
           {question.targetBeats.map((beat) => {
             const left = `${(beat / question.totalBeats) * 100}%`;
             const isMatched = matchedBeats.includes(beat);
@@ -297,16 +297,16 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
                 key={beat}
                 style={{ left }}
                 className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ${
-                  isActiveNow ? 'scale-125' : 'scale-100'
+                  isActiveNow ? 'scale-120' : 'scale-100'
                 }`}
               >
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 text-xs font-black shadow-lg transition-all ${
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border font-mono-num text-xs font-semibold transition-all ${
                     isMatched
-                      ? 'border-emerald-300 bg-emerald-500 text-slate-950 shadow-emerald-500/60'
+                      ? 'border-emerald-300 bg-emerald-400 text-[#0B0B0D]'
                       : isActiveNow
-                      ? 'border-white bg-fuchsia-500 text-white shadow-fuchsia-500/75'
-                      : 'border-cyan-400/70 bg-cyan-500/25 text-cyan-200 shadow-cyan-500/30'
+                      ? 'border-[#F5F3EE] bg-[#D6B370] text-[#0B0B0D]'
+                      : 'border-[#D6B370]/45 bg-[#D6B370]/12 text-[#E5C98E]'
                   }`}
                 >
                   {isMatched ? '✓' : Number.isInteger(beat) ? beat + 1 : 'y'}
@@ -320,7 +320,7 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
             <div
               key={idx}
               style={{ left: `${(tb / question.totalBeats) * 100}%` }}
-              className="absolute bottom-1.5 h-2 w-2 -translate-x-1/2 rounded-full bg-amber-300 shadow-[0_0_8px_#fbbf24]"
+              className="absolute bottom-1.5 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#F5F3EE]"
             />
           ))}
 
@@ -328,7 +328,7 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
           {playheadBeat >= 0 && (
             <div
               style={{ left: `${(playheadBeat / question.totalBeats) * 100}%` }}
-              className="pointer-events-none absolute top-0 bottom-0 z-10 w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-fuchsia-400 via-cyan-300 to-fuchsia-400 shadow-[0_0_16px_#22d3ee]"
+              className="pointer-events-none absolute top-0 bottom-0 z-10 w-[2px] -translate-x-1/2 rounded-full bg-[#E5C98E]"
             />
           )}
         </div>
@@ -338,37 +338,38 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
       {/* Count-in or Feedback Banner */}
       <div className="flex h-9 items-center justify-center">
         {phase === 'countin' && (
-          <div className="animate-pop-in font-display text-3xl font-black text-amber-400">
-            {countInBeat}...
+          <div className="animate-pop-in font-mono-num text-3xl font-semibold text-[#E5C98E]">
+            {countInBeat}
           </div>
         )}
         {phase === 'playing' && hitFeedback && (
           <div
             key={hitFeedback.id}
-            className={`animate-pop-in font-display text-xl font-black tracking-wide ${hitFeedback.color}`}
+            className={`animate-pop-in font-mono-num text-sm font-semibold tracking-[0.18em] ${hitFeedback.color}`}
           >
             {hitFeedback.label}
           </div>
         )}
         {phase === 'finished' && accuracyResult !== null && (
           <div
-            className={`animate-pop-in rounded-full px-4 py-1 font-display text-base font-bold ${
+            className={`animate-pop-in rounded-full border px-4 py-1 text-sm font-medium ${
               accuracyResult >= 65
-                ? 'bg-emerald-500/20 text-emerald-300'
-                : 'bg-rose-500/20 text-rose-300'
+                ? 'border-emerald-400/30 bg-emerald-500/12 text-emerald-300'
+                : 'border-rose-400/30 bg-rose-500/12 text-rose-300'
             }`}
           >
-            Precisión rítmica: {accuracyResult}%{' '}
+            Precisión rítmica:{' '}
+            <span className="font-mono-num font-semibold">{accuracyResult}%</span>{' '}
             {accuracyResult >= 90
-              ? '🔥 ¡Groove perfecto!'
+              ? '— Pulso impecable'
               : accuracyResult >= 65
-              ? '✨ ¡Aprobado!'
-              : '— ¡Inténtalo de nuevo!'}
+              ? '— Aprobado'
+              : '— Inténtalo de nuevo'}
           </div>
         )}
       </div>
 
-      {/* Giant Tactile Neon Drum Pad + Action Buttons */}
+      {/* Tactile Studio Drum Pad + Action Buttons */}
       <div className="flex flex-col items-center gap-4">
         <button
           type="button"
@@ -380,19 +381,19 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
             e.preventDefault();
             handlePadTap();
           }}
-          className={`relative flex h-32 w-56 select-none flex-col items-center justify-center rounded-3xl border-2 font-display transition-all ${
+          className={`relative flex h-32 w-56 select-none flex-col items-center justify-center rounded-2xl border transition-all ${
             phase === 'playing'
-              ? 'border-fuchsia-400 bg-gradient-to-br from-fuchsia-600/80 via-purple-600/80 to-cyan-600/80 text-white shadow-[0_0_40px_rgba(236,72,153,0.45)] active:scale-95'
-              : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
-          } ${padPulse ? 'scale-95 brightness-125' : ''}`}
+              ? 'border-[#D6B370]/60 bg-[#1B1915] text-[#F5F3EE] shadow-[0_14px_34px_-14px_rgba(214,179,112,0.4)] active:scale-95'
+              : 'border-white/[0.1] bg-white/[0.03] text-zinc-300 hover:border-white/[0.18] hover:bg-white/[0.06]'
+          } ${padPulse ? 'scale-95 bg-[#26221B]' : ''}`}
         >
           {padPulse && (
-            <span className="animate-pulse-ring pointer-events-none absolute inset-0 rounded-3xl border-2 border-cyan-300" />
+            <span className="animate-pulse-ring pointer-events-none absolute inset-0 rounded-2xl border border-[#D6B370]" />
           )}
-          <Drum className="mb-1.5 h-8 w-8" />
-          <span className="text-lg font-black tracking-wide">PAD RÍTMICO</span>
-          <span className="text-[11px] font-medium opacity-80">
-            Clic o barra ESPACIADORA
+          <Drum className="mb-2 h-7 w-7 text-[#D6B370]" />
+          <span className="font-display text-lg font-medium tracking-tight">Pad Rítmico</span>
+          <span className="mt-0.5 text-[11px] text-zinc-500">
+            Clic o barra espaciadora
           </span>
         </button>
 
@@ -402,9 +403,9 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
               type="button"
               disabled={phase === 'playing' || phase === 'countin'}
               onClick={playDemo}
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/15 px-4 py-2.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-45"
+              className="btn-ghost inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium disabled:opacity-40"
             >
-              <Volume2 className="h-4 w-4" />
+              <Volume2 className="h-4 w-4 text-[#D6B370]" />
               Escuchar ejemplo
             </button>
 
@@ -412,7 +413,7 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
               type="button"
               disabled={phase === 'playing' || phase === 'countin'}
               onClick={startRound}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-500 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-orange-500/30 transition hover:brightness-110 active:scale-95 disabled:opacity-45"
+              className="btn-ivory inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-40"
             >
               {phase === 'finished' ? (
                 <>
@@ -420,7 +421,7 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
                 </>
               ) : (
                 <>
-                  <Play className="h-4 w-4 fill-current" /> ¡Empezar cuenta atrás!
+                  <Play className="h-4 w-4 fill-current" /> Empezar cuenta atrás
                 </>
               )}
             </button>

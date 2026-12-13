@@ -10,8 +10,8 @@ export const DIFFICULTY_LEVELS: DifficultyLevelMeta[] = [
     name: 'Principiante',
     tagline: 'Domina las notas, el pulso y tus primeros acordes',
     badge: 'Nivel 1',
-    gradient: 'from-cyan-400 via-sky-500 to-blue-600',
-    accentColor: '#22d3ee',
+    gradient: 'from-[#E8E4DA] to-[#C6C0B4]',
+    accentColor: '#E5E0D5',
     tierLabel: '100% Gratuito',
     description:
       'Ideal si empiezas desde cero. Aprende a leer el pentagrama, seguir el ritmo y tocar acordes reales en el piano.',
@@ -21,8 +21,8 @@ export const DIFFICULTY_LEVELS: DifficultyLevelMeta[] = [
     name: 'Intermedio',
     tagline: 'Despierta tu oído musical y domina la síncopa',
     badge: 'Nivel 2',
-    gradient: 'from-emerald-400 via-teal-500 to-cyan-500',
-    accentColor: '#34d399',
+    gradient: 'from-[#7BC4A4] to-[#4E9C7B]',
+    accentColor: '#6BB896',
     tierLabel: 'Freemium + Pro',
     description:
       'Distingue acordes mayores y menores al instante, reconoce intervalos y clava patrones rítmicos sincopados.',
@@ -32,8 +32,8 @@ export const DIFFICULTY_LEVELS: DifficultyLevelMeta[] = [
     name: 'Avanzado',
     tagline: 'Acordes con séptima, escalas expresivas y oído puro',
     badge: 'Nivel 3',
-    gradient: 'from-fuchsia-500 via-purple-600 to-indigo-600',
-    accentColor: '#e879f9',
+    gradient: 'from-[#C89D7C] to-[#9E7052]',
+    accentColor: '#C89D7C',
     tierLabel: 'Sonora PRO',
     description:
       'Construye armonías de jazz y pop moderno, reproduce melodías sin pistas visuales y analiza escalas al vuelo.',
@@ -43,8 +43,8 @@ export const DIFFICULTY_LEVELS: DifficultyLevelMeta[] = [
     name: 'Maestro',
     tagline: 'Progresiones armónicas, dictado virtuoso y lectura ágil',
     badge: 'Nivel 4',
-    gradient: 'from-amber-400 via-orange-500 to-rose-500',
-    accentColor: '#fbbf24',
+    gradient: 'from-[#E5C98E] to-[#C29B53]',
+    accentColor: '#D6B370',
     tierLabel: 'Sonora PRO',
     description:
       'El reto definitivo: reconoce progresiones completas, acordes complejos y fraseos melódicos de nivel conservatorio.',

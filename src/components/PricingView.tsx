@@ -63,37 +63,35 @@ export const PricingView: React.FC<PricingViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ConfettiBurst active={justActivated} />
 
       {/* Header */}
       <div className="text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3.5 py-1 text-xs font-black uppercase tracking-wider text-amber-300">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B370]">
           <Crown className="h-3.5 w-3.5" />
-          Elige tu ritmo de aprendizaje
+          Membresía Sonora
         </span>
-        <h2 className="mt-3 font-display text-3xl font-black text-white sm:text-4xl">
+        <h2 className="mt-2 font-display text-3xl font-medium text-[#F5F3EE] sm:text-4xl">
           Empieza gratis, evoluciona con{' '}
-          <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-fuchsia-400 bg-clip-text text-transparent">
-            Sonora PRO
-          </span>
+          <span className="italic text-[#E5C98E]">Sonora Pro</span>
         </h2>
 
         {highlightReason && (
-          <div className="mx-auto mt-3 max-w-xl rounded-2xl border border-amber-400/30 bg-amber-500/12 px-4 py-2.5 text-sm font-medium text-amber-200">
-            ✨ {highlightReason}
+          <div className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#D6B370]/25 bg-[#141311] px-4 py-3 text-sm text-[#E5C98E]">
+            {highlightReason}
           </div>
         )}
 
         {/* Billing Toggle */}
-        <div className="mt-6 inline-flex items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5">
+        <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1">
           <button
             type="button"
             onClick={() => setBilling('monthly')}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+            className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
               billing === 'monthly'
-                ? 'bg-white/15 text-white'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#F5F3EE] font-semibold text-[#0B0B0D]'
+                : 'text-zinc-400 hover:text-[#F5F3EE]'
             }`}
           >
             Mensual
@@ -101,18 +99,18 @@ export const PricingView: React.FC<PricingViewProps> = ({
           <button
             type="button"
             onClick={() => setBilling('annual')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition ${
               billing === 'annual'
-                ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#D6B370] font-semibold text-[#0B0B0D]'
+                : 'text-zinc-400 hover:text-[#F5F3EE]'
             }`}
           >
             Anual
             <span
-              className={`rounded-md px-1.5 py-0.5 text-[10px] font-black ${
+              className={`rounded-full px-1.5 py-0.5 font-mono-num text-[10px] font-semibold ${
                 billing === 'annual'
-                  ? 'bg-slate-950/20 text-slate-950'
-                  : 'bg-emerald-500/20 text-emerald-300'
+                  ? 'bg-[#0B0B0D]/15 text-[#0B0B0D]'
+                  : 'bg-emerald-500/15 text-emerald-300'
               }`}
             >
               -50%
@@ -123,11 +121,11 @@ export const PricingView: React.FC<PricingViewProps> = ({
 
       {/* Just activated celebration */}
       {justActivated && (
-        <div className="animate-pop-in mx-auto max-w-lg rounded-2xl border border-emerald-400/40 bg-emerald-500/20 p-5 text-center">
-          <div className="font-display text-2xl font-black text-emerald-300">
-            🎉 ¡Bienvenido a Sonora PRO!
+        <div className="animate-pop-in mx-auto max-w-lg rounded-2xl border border-emerald-400/30 bg-emerald-500/12 p-5 text-center">
+          <div className="font-display text-2xl font-medium text-emerald-300">
+            Bienvenido a Sonora Pro
           </div>
-          <p className="mt-1 text-sm text-white">
+          <p className="mt-1 text-sm text-zinc-200">
             Todos los niveles, timbres de estudio y vidas ilimitadas ya están activos.
           </p>
         </div>
@@ -137,46 +135,49 @@ export const PricingView: React.FC<PricingViewProps> = ({
       {showCheckout ? (
         <form
           onSubmit={handleConfirmDemoCheckout}
-          className="glass-card animate-pop-in mx-auto max-w-lg rounded-3xl border border-amber-400/35 p-6 sm:p-7"
+          className="glass-card animate-pop-in mx-auto max-w-lg rounded-3xl border-[#D6B370]/30 p-6 sm:p-8"
         >
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <CreditCard className="h-5 w-5 text-amber-400" />
-              <h3 className="font-display text-lg font-black text-white">
-                Checkout Interactivo (Modo Demo)
+            <div className="flex items-center gap-2.5">
+              <CreditCard className="h-5 w-5 text-[#D6B370]" />
+              <h3 className="font-display text-xl font-medium text-[#F5F3EE]">
+                Checkout Interactivo (Demo)
               </h3>
             </div>
             <button
               type="button"
               onClick={() => setShowCheckout(false)}
-              className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+              className="btn-ghost rounded-full p-1.5"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="mt-3 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-3.5 py-2 text-xs text-cyan-200">
-            🔒 <strong>Simulación segura:</strong> No se realiza ningún cobro real. Al
-            confirmar se desbloquea Sonora PRO al instante en tu navegador.
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 text-xs text-zinc-300">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D6B370]" />
+            <span>
+              <strong className="font-medium text-[#F5F3EE]">Simulación segura:</strong> No se
+              realiza ningún cobro real. Al confirmar se desbloquea Sonora PRO al instante en tu navegador.
+            </span>
           </div>
 
-          <div className="mt-4 flex items-center justify-between rounded-xl bg-white/[0.04] px-4 py-3">
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0D0D10] px-4 py-3.5">
             <div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-semibold text-[#F5F3EE]">
                 Plan Sonora PRO ({billing === 'annual' ? 'Anual' : 'Mensual'})
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-zinc-500">
                 Acceso inmediato a los 4 niveles + Estudio completo
               </div>
             </div>
-            <div className="font-display text-xl font-black text-amber-300">
+            <div className="font-mono-num text-lg font-semibold text-[#E5C98E]">
               {billing === 'annual' ? '$59.99/año' : '$9.99/mes'}
             </div>
           </div>
 
           <div className="mt-4 space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-300">
+              <label className="mb-1 block text-xs font-medium text-zinc-400">
                 Nombre del músico
               </label>
               <input
@@ -184,28 +185,28 @@ export const PricingView: React.FC<PricingViewProps> = ({
                 required
                 value={holderName}
                 onChange={(e) => setHolderName(e.target.value)}
-                className="w-full rounded-xl border border-white/12 bg-[#0a0a18] px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                className="w-full rounded-xl border border-white/[0.1] bg-[#0D0D10] px-3.5 py-2.5 text-sm text-[#F5F3EE] focus:border-[#D6B370]/60 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-bold text-slate-300">
+              <label className="mb-1 block text-xs font-medium text-zinc-400">
                 Tarjeta de prueba (simulada)
               </label>
               <input
                 type="text"
                 readOnly
                 value="4242 •••• •••• 4242"
-                className="w-full rounded-xl border border-white/10 bg-[#0a0a18]/70 px-3.5 py-2.5 text-sm text-slate-300"
+                className="w-full rounded-xl border border-white/[0.07] bg-[#0D0D10]/70 px-3.5 py-2.5 font-mono-num text-sm text-zinc-400"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-500 py-3.5 font-display text-base font-black text-slate-950 shadow-xl shadow-orange-500/30 transition hover:brightness-110 active:scale-[0.98]"
+            className="btn-champagne mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold"
           >
-            <Sparkles className="h-5 w-5" />
+            <Sparkles className="h-4 w-4" />
             Activar Sonora PRO al instante
           </button>
         </form>
@@ -213,46 +214,46 @@ export const PricingView: React.FC<PricingViewProps> = ({
         /* Two-Column Pricing Cards */
         <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
           {/* Free Tier Card */}
-          <div className="glass-card flex flex-col justify-between rounded-3xl p-6 sm:p-7">
+          <div className="glass-card flex flex-col justify-between rounded-3xl p-7">
             <div>
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-slate-200">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
                   Plan Gratuito
                 </span>
                 {!progress.isPro && (
-                  <span className="text-xs font-bold text-emerald-400">● Plan actual</span>
+                  <span className="text-xs font-medium text-emerald-400">Plan actual</span>
                 )}
               </div>
 
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="font-display text-4xl font-black text-white">$0</span>
-                <span className="text-sm text-slate-400">/ siempre</span>
+              <div className="mt-4 flex items-baseline gap-1.5">
+                <span className="font-display text-4xl font-medium text-[#F5F3EE]">$0</span>
+                <span className="text-sm text-zinc-500">/ siempre</span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                Perfecto para dar tus primeros pasos en lectura musical, ritmo y acordes básicos.
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                Ideal para dar tus primeros pasos en lectura musical, ritmo y acordes básicos.
               </p>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 space-y-3 border-t border-white/[0.06] pt-6">
                 {FREE_FEATURES.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-200">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                  <li key={feat} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-8">
               {progress.isPro ? (
                 <button
                   type="button"
                   onClick={onDowngradeToFree}
-                  className="w-full rounded-xl border border-white/15 bg-white/5 py-3 text-sm font-bold text-slate-300 transition hover:bg-white/10"
+                  className="btn-ghost w-full rounded-full py-2.5 text-sm font-medium"
                 >
-                  Cambiar a Plan Gratuito (Demo)
+                  Cambiar a Plan Gratuito
                 </button>
               ) : (
-                <div className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-3 text-center text-sm font-bold text-slate-400">
+                <div className="w-full rounded-full border border-white/[0.07] bg-white/[0.025] py-2.5 text-center text-sm font-medium text-zinc-500">
                   Tu plan activo actual
                 </div>
               )}
@@ -260,36 +261,34 @@ export const PricingView: React.FC<PricingViewProps> = ({
           </div>
 
           {/* Sonora PRO Card */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-amber-400/60 bg-gradient-to-b from-[#1e1533] via-[#131129] to-[#0c0c1c] p-6 shadow-[0_20px_60px_-15px_rgba(245,158,11,0.3)] sm:p-7">
-            <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-amber-400/25 blur-3xl" />
-
+          <div className="relative flex flex-col justify-between rounded-3xl border border-[#D6B370]/35 bg-gradient-to-b from-[#1B1814] to-[#121110] p-7 shadow-[0_24px_55px_-28px_rgba(214,179,112,0.3)]">
             <div>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-3 py-1 text-xs font-black text-slate-950">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D6B370]">
                   <Crown className="h-3.5 w-3.5" />
-                  SONORA PRO
+                  Sonora Pro
                 </span>
-                <span className="rounded-full bg-fuchsia-500/20 px-2.5 py-0.5 text-[11px] font-bold text-fuchsia-300">
-                  Más popular
+                <span className="rounded-full border border-[#D6B370]/30 bg-[#D6B370]/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E5C98E]">
+                  Recomendado
                 </span>
               </div>
 
               <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="font-display text-4xl font-black text-white">
+                <span className="font-display text-4xl font-medium text-[#F5F3EE]">
                   {billing === 'annual' ? '$4.99' : '$9.99'}
                 </span>
-                <span className="text-sm text-slate-300">/ mes</span>
+                <span className="text-sm text-zinc-400">/ mes</span>
               </div>
-              <p className="mt-1 text-xs text-amber-300/90">
+              <p className="mt-1 text-xs text-[#D6B370]">
                 {billing === 'annual'
-                  ? 'Facturado $59.99 anualmente • Ahorras $60 al año'
-                  : 'Facturación mensual flexible • Cancela cuando quieras'}
+                  ? 'Facturado $59.99 anualmente · Ahorras $60 al año'
+                  : 'Facturación mensual flexible · Cancela cuando quieras'}
               </p>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 space-y-3 border-t border-white/[0.07] pt-6">
                 {PRO_FEATURES.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-sm text-white">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-300">
+                  <li key={feat} className="flex items-start gap-2.5 text-sm text-[#F5F3EE]">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#D6B370]/18 text-[#E5C98E]">
                       <Check className="h-3 w-3" />
                     </span>
                     <span>{feat}</span>
@@ -298,28 +297,28 @@ export const PricingView: React.FC<PricingViewProps> = ({
               </ul>
             </div>
 
-            <div className="mt-7 space-y-2.5">
+            <div className="mt-8 space-y-3">
               {progress.isPro ? (
-                <div className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/20 py-3.5 text-sm font-black text-emerald-300">
-                  <ShieldCheck className="h-5 w-5" />
+                <div className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/12 py-3 text-sm font-semibold text-emerald-300">
+                  <ShieldCheck className="h-4 w-4" />
                   Sonora PRO está activo en tu cuenta
                 </div>
               ) : (
                 <button
                   type="button"
                   onClick={() => setShowCheckout(true)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-500 py-3.5 font-display text-base font-black text-slate-950 shadow-xl shadow-orange-500/30 transition hover:brightness-110 active:scale-[0.98]"
+                  className="btn-champagne flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold"
                 >
-                  <Zap className="h-4 w-4 fill-current" />
+                  <Zap className="h-4 w-4" />
                   Desbloquear Sonora PRO
                 </button>
               )}
 
-              <div className="flex items-center justify-center gap-3 text-[11px] text-slate-400">
+              <div className="flex items-center justify-center gap-3 text-[11px] text-zinc-500">
                 <span className="inline-flex items-center gap-1">
-                  <InfinityIcon className="h-3.5 w-3.5 text-amber-400" /> Vidas ilimitadas
+                  <InfinityIcon className="h-3.5 w-3.5 text-[#D6B370]" /> Vidas ilimitadas
                 </span>
-                <span>•</span>
+                <span>·</span>
                 <span>Checkout demo instantáneo</span>
               </div>
             </div>

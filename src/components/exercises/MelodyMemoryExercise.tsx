@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertCircle, EyeOff, HelpCircle, Music, Volume2 } from 'lucide-react';
+import { AlertCircle, EyeOff, HelpCircle, Lightbulb, Music, Volume2 } from 'lucide-react';
 import { soundEngine } from '../../audio/soundEngine';
 import { getNoteLabel, NOTE_MAP } from '../../data/musicTheory';
 import { MelodyMemoryQuestion, NotationMode } from '../../types/music';
@@ -135,7 +135,7 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
         setAttemptFeedback(
           `Nota incorrecta (${getNoteLabel(noteId, notation)}). ${
             remaining === 1
-              ? '¡Te queda 1 oportunidad!'
+              ? 'Te queda 1 oportunidad.'
               : `Te quedan ${remaining} oportunidades.`
           } Vuelve a intentar la secuencia.`
         );
@@ -167,33 +167,29 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
   const activeStaffIndex = isListeningDemo ? demoIndex : clickedStaffIndex;
 
   return (
-    <div className="flex flex-col items-center gap-5">
+    <div className="flex flex-col items-center gap-6">
       <div className="text-center">
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-            question.showVisualCue
-              ? 'bg-violet-500/20 text-violet-300'
-              : 'bg-amber-500/20 text-amber-300'
-          }`}
-        >
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B370]">
           {!question.showVisualCue && <EyeOff className="h-3.5 w-3.5" />}
-          {question.showVisualCue ? 'Eco Melódico • Simón Dice' : 'Modo Oído Puro • Sin Pistas Visuales'}
+          {question.showVisualCue
+            ? 'Eco Melódico • Simón Dice'
+            : 'Modo Oído Puro • Sin Pistas Visuales'}
         </span>
-        <h2 className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
+        <h2 className="mt-2 font-display text-2xl font-medium text-[#F5F3EE] sm:text-3xl">
           {question.prompt}
         </h2>
 
         {/* Attempts counter (3 opportunities) */}
         <div
           key={shakeKey}
-          className={`mt-3 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+          className={`mt-4 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
             answered && solved
-              ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
+              ? 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
               : attemptsLeft === 0
-              ? 'border-rose-400/35 bg-rose-500/15 text-rose-300'
+              ? 'border-rose-400/25 bg-rose-500/10 text-rose-300'
               : attemptsLeft === 1
-              ? 'border-amber-400/40 bg-amber-500/15 text-amber-200'
-              : 'border-white/10 bg-white/5 text-slate-200'
+              ? 'border-[#D6B370]/35 bg-[#D6B370]/10 text-[#E5C98E]'
+              : 'border-white/[0.08] bg-white/[0.03] text-zinc-300'
           } ${shakeKey > 0 && !solved ? 'animate-shake' : ''}`}
         >
           <span>Oportunidades:</span>
@@ -203,20 +199,18 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
               return (
                 <span
                   key={idx}
-                  className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
                     isRemaining
                       ? answered && solved
-                        ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]'
-                        : attemptsLeft === 1
-                        ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]'
-                        : 'bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.85)]'
-                      : 'bg-rose-500/35 ring-1 ring-rose-400/50'
+                        ? 'bg-emerald-400'
+                        : 'bg-[#D6B370]'
+                      : 'bg-rose-400/30 ring-1 ring-rose-400/40'
                   }`}
                 />
               );
             })}
           </span>
-          <span className="tabular-nums">
+          <span className="font-mono-num">
             {attemptsLeft}/{MAX_ATTEMPTS}
           </span>
         </div>
@@ -232,16 +226,16 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
           return (
             <div
               key={`${question.id}-${idx}`}
-              className={`flex h-12 min-w-[54px] items-center justify-center rounded-xl border px-3 font-display text-sm font-bold transition-all duration-200 ${
+              className={`flex h-12 min-w-[56px] items-center justify-center rounded-xl border px-3 font-mono-num text-sm font-medium transition-all duration-200 ${
                 isDemoActive
-                  ? 'scale-110 border-cyan-400 bg-cyan-500/30 text-white shadow-[0_0_20px_rgba(34,211,238,0.65)]'
+                  ? 'scale-105 border-[#D6B370] bg-[#D6B370]/18 text-[#F5F3EE]'
                   : isPlayed
-                  ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-200'
+                  ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-200'
                   : answered
-                  ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
+                  ? 'border-[#D6B370]/30 bg-[#D6B370]/10 text-[#E5C98E]'
                   : isCurrentTarget
-                  ? 'border-fuchsia-400/70 bg-fuchsia-500/15 text-fuchsia-200 ring-2 ring-fuchsia-500/30'
-                  : 'border-white/10 bg-white/5 text-slate-400'
+                  ? 'border-[#F5F3EE]/45 bg-white/[0.07] text-[#F5F3EE]'
+                  : 'border-white/[0.07] bg-white/[0.02] text-zinc-500'
               }`}
             >
               {isPlayed || answered
@@ -256,9 +250,9 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
 
       {/* Post-resolution Musical Staff (shown on success OR after all 3 attempts are used) */}
       {answered && (
-        <div className="w-full space-y-1.5">
-          <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-300">
-            <Music className="h-3.5 w-3.5 text-cyan-400" />
+        <div className="w-full space-y-2">
+          <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-zinc-400">
+            <Music className="h-3.5 w-3.5 text-[#D6B370]" />
             <span>
               {solved
                 ? 'Así se escribe esta melodía en el pentagrama:'
@@ -270,7 +264,7 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
             notation={notation}
             status={solved ? 'correct' : 'wrong'}
             activeIndex={activeStaffIndex}
-            title={solved ? 'Pentagrama • ¡Acertaste!' : 'Pentagrama • Melodía del ejercicio'}
+            title={solved ? 'Pentagrama • Acertaste' : 'Pentagrama • Melodía del ejercicio'}
             onReplay={() => playDemo(true)}
             onNoteClick={handleStaffNoteClick}
           />
@@ -279,7 +273,7 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
 
       {/* Attempt warning banner (attempts 1 & 2 failed) */}
       {attemptFeedback && !answered && (
-        <div className="animate-pop-in flex max-w-lg items-center gap-2 rounded-xl border border-rose-400/35 bg-rose-500/15 px-4 py-2.5 text-center text-sm font-medium text-rose-200">
+        <div className="animate-pop-in flex max-w-lg items-center gap-2 rounded-xl border border-rose-400/25 bg-rose-500/[0.08] px-4 py-2.5 text-center text-sm text-rose-200">
           <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
           <span>{attemptFeedback}</span>
         </div>
@@ -291,7 +285,7 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
           type="button"
           onClick={() => playDemo(answered)}
           disabled={isListeningDemo}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-violet-500/25 transition hover:brightness-110 disabled:opacity-60"
+          className="btn-ivory inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold disabled:opacity-50"
         >
           <Volume2 className="h-4 w-4" />
           {isListeningDemo ? 'Escuchando melodía...' : 'Repetir melodía'}
@@ -301,27 +295,28 @@ export const MelodyMemoryExercise: React.FC<MelodyMemoryExerciseProps> = ({
           <button
             type="button"
             onClick={() => setShowHint((h) => !h)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/10"
+            className="btn-ghost inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium"
           >
-            <HelpCircle className="h-4 w-4 text-amber-400" />
+            <HelpCircle className="h-4 w-4 text-[#D6B370]" />
             Pista
           </button>
         )}
       </div>
 
       {showHint && !answered && (
-        <div className="animate-pop-in max-w-lg rounded-xl border border-amber-400/25 bg-amber-500/10 px-4 py-2.5 text-center text-sm text-amber-200">
-          💡 {question.hint}
+        <div className="animate-pop-in flex max-w-lg items-center gap-2 rounded-xl border border-[#D6B370]/25 bg-[#D6B370]/[0.07] px-4 py-2.5 text-center text-sm text-[#E5C98E]">
+          <Lightbulb className="h-4 w-4 shrink-0 text-[#D6B370]" />
+          <span>{question.hint}</span>
         </div>
       )}
 
       <div className="w-full">
-        <p className="mb-2 text-center text-xs font-medium text-slate-400">
+        <p className="mb-2.5 text-center text-xs text-zinc-500">
           {isListeningDemo
             ? 'Escucha atentamente la secuencia...'
             : answered
             ? solved
-              ? '¡Secuencia completada! Puedes volver a escucharla en el pentagrama.'
+              ? 'Secuencia completada. Puedes volver a escucharla en el pentagrama.'
               : 'Sin oportunidades restantes. Escucha la melodía o revisa el pentagrama.'
             : `Tu turno: toca la nota ${userInput.length + 1} de ${question.sequence.length}`}
         </p>
