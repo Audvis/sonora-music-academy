@@ -99,7 +99,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 )}
               </div>
               <p className="mt-1 text-sm text-zinc-400">
-                {completedModulesCount} de {EXERCISE_MODULES.length} módulos completados ·{' '}
+                {completedModulesCount} de {EXERCISE_MODULES.length} lecciones y exámenes completados ·{' '}
                 {progress.unlockedAchievements.length} logros desbloqueados
               </p>
             </div>

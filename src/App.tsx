@@ -37,12 +37,12 @@ export function App() {
   const handleSelectTab = (tab: AppTab) => {
     setActiveModule(null);
     setActiveTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleStartModule = (mod: ExerciseModule) => {
     setActiveModule(mod);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   return (
@@ -113,7 +113,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="relative z-10 border-t border-white/[0.06] bg-[#09090B]/80 py-6 text-xs text-zinc-500">
+      <footer className="relative z-10 border-t border-white/[0.06] bg-[#09090B]/80 py-6 text-center text-xs text-zinc-500 sm:text-left">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
           <span>
             <strong className="font-display text-sm font-medium tracking-tight text-zinc-300">

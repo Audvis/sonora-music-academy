@@ -21,8 +21,8 @@ interface PricingViewProps {
 }
 
 const FREE_FEATURES = [
-  'Nivel 1 (Principiante) 100% desbloqueado',
-  '3 módulos interactivos de Nivel 2 (Intermedio)',
+  'Módulo 1 (Escala de Do Mayor) completo con teoría, capítulos y examen',
+  'Módulo 2 (Escala de Sol Mayor) completo con Fa#, corcheas y examen',
   'Reto Diario gratuito todos los días',
   'Estudio Libre con Piano Acústico y 3 escalas',
   'Modo Blitz Clásico (notas naturales)',
@@ -30,10 +30,10 @@ const FREE_FEATURES = [
 ];
 
 const PRO_FEATURES = [
-  'Todos los 4 niveles desbloqueados (Principiante → Maestro)',
+  'Todos los 4 módulos por escala (Do Mayor, Sol Mayor, La Menor y Re Mayor)',
   'Vidas ilimitadas sin interrupciones',
-  'Acordes 7ma, Progresiones Armónicas y Oído Puro',
-  'Estudio Libre completo: Synth Neón, Rhodes Lo-Fi y Órgano Vintage',
+  'Oído puro sin pistas visuales, acordes con 7.ª y progresiones armónicas',
+  'Estudio Libre completo: Synth Analógico, Rhodes Lo-Fi y Órgano Vintage',
   'Escalas avanzadas (Blues, Pentatónica Menor, Dórica)',
   'Modo Blitz Turbo Maestro (sostenidos y combos x5)',
   'Diagnóstico Inteligente de habilidades musicales',
@@ -74,7 +74,7 @@ export const PricingView: React.FC<PricingViewProps> = ({
         </span>
         <h2 className="mt-2 font-display text-3xl font-medium text-[#F5F3EE] sm:text-4xl">
           Empieza gratis, evoluciona con{' '}
-          <span className="italic text-[#E5C98E]">Sonora Pro</span>
+          <span className="whitespace-nowrap italic text-[#E5C98E]">Sonora Pro</span>
         </h2>
 
         {highlightReason && (

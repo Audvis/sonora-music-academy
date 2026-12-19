@@ -157,7 +157,7 @@ export const StudioLab: React.FC<StudioLabProps> = ({ progress, onOpenUpgrade })
           </div>
 
           {/* Live Note & Chord Readout Screen */}
-          <div className="flex min-w-[270px] shrink-0 items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0D0D10] px-5 py-4 shadow-inner">
+          <div className="flex w-full shrink-0 items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0D0D10] px-5 py-4 shadow-inner lg:w-auto lg:min-w-[270px]">
             <div>
               <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
                 Detector en Vivo
@@ -185,13 +185,13 @@ export const StudioLab: React.FC<StudioLabProps> = ({ progress, onOpenUpgrade })
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Instrument Timbre Selector */}
         <div className="glass-card rounded-3xl p-6 lg:col-span-7">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 font-display text-lg font-medium text-[#F5F3EE]">
-              <Sliders className="h-4 w-4 text-[#D6B370]" />
-              Timbres e Instrumentos
+              <Sliders className="h-4 w-4 shrink-0 text-[#D6B370]" />
+              <span>Timbres e Instrumentos</span>
             </h2>
-            <span className="text-xs text-zinc-500">
-              {progress.isPro ? 'Todos desbloqueados' : '1 abierto · 3 PRO'}
+            <span className="shrink-0 whitespace-nowrap text-xs text-zinc-500">
+              {progress.isPro ? 'Todos activos' : '1 abierto · 3 PRO'}
             </span>
           </div>
 
@@ -233,12 +233,12 @@ export const StudioLab: React.FC<StudioLabProps> = ({ progress, onOpenUpgrade })
 
         {/* Drum Groove Looper */}
         <div className="glass-card flex flex-col justify-between rounded-3xl p-6 lg:col-span-5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 font-display text-lg font-medium text-[#F5F3EE]">
-              <Drum className="h-4 w-4 text-[#D6B370]" />
+              <Drum className="h-4 w-4 shrink-0 text-[#D6B370]" />
               Base Rítmica
             </h2>
-            <span className="rounded-full border border-[#D6B370]/25 bg-[#D6B370]/10 px-2.5 py-0.5 font-mono-num text-xs font-medium text-[#E5C98E]">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#D6B370]/25 bg-[#D6B370]/10 px-2.5 py-0.5 font-mono-num text-xs font-medium text-[#E5C98E]">
               {bpm} BPM
             </span>
           </div>
@@ -296,10 +296,14 @@ export const StudioLab: React.FC<StudioLabProps> = ({ progress, onOpenUpgrade })
       {/* Main 2-Octave Playable Piano */}
       <div className="glass-card rounded-3xl p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-          <span>
-            Teclado físico: <strong className="font-mono-num text-zinc-200">A–K</strong> blancas ·{' '}
-            <strong className="font-mono-num text-zinc-200">W E T Y U O P</strong> negras
+          <span className="hidden sm:inline">
+            Teclado físico:{' '}
+            <strong className="font-mono-num text-zinc-200">A–K</strong>{' '}
+            blancas ·{' '}
+            <strong className="font-mono-num text-zinc-200">W E T Y U O P</strong>{' '}
+            negras
           </span>
+          <span className="sm:hidden">Desliza el teclado para explorar las 2 octavas</span>
           {scaleEnabled && (
             <span className="inline-flex items-center gap-1.5 font-medium text-[#E5C98E]">
               <span className="h-2 w-2 rounded-full bg-[#D6B370]" />

@@ -76,9 +76,17 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
       scheduledClicksRef.current.push(id);
     }
 
-    question.targetBeats.forEach((beat) => {
+    question.targetBeats.forEach((beat, idx) => {
+      const durationBeats = question.beatDurations?.[idx] ?? 1;
       const id = window.setTimeout(() => {
         soundEngine.playDrum(beat === 0 ? 'kick' : 'snare');
+        if (durationBeats >= 2) {
+          soundEngine.playNote('C4', {
+            duration: (durationBeats * msPerBeat) / 1000,
+            volume: 0.24,
+            instrument: 'rhodes',
+          });
+        }
       }, beat * msPerBeat);
       scheduledClicksRef.current.push(id);
     });
@@ -256,7 +264,9 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
               ? 'Ahora — golpea en cada pulso marcado'
               : phase === 'demo'
               ? 'Escuchando ejemplo...'
-              : `${question.targetBeats.length} golpes objetivo`}
+              : `${question.targetBeats.length} ${
+                  question.targetBeats.length === 1 ? 'golpe objetivo' : 'golpes objetivo'
+                }`}
           </span>
         </div>
 
@@ -284,6 +294,30 @@ export const RhythmTapExercise: React.FC<RhythmTapExerciseProps> = ({
               </div>
             );
           })}
+
+          {/* Figure duration sustain tails (e.g. Redonda 4 beats, Blanca 2 beats) */}
+          {question.beatDurations &&
+            question.targetBeats.map((beat, idx) => {
+              const dur = question.beatDurations?.[idx] ?? 0;
+              if (dur < 1.5) return null;
+              const leftPct = (beat / question.totalBeats) * 100;
+              const widthPct = Math.min(
+                100 - leftPct,
+                (dur / question.totalBeats) * 100
+              );
+              const isMatched = matchedBeats.includes(beat);
+              return (
+                <div
+                  key={`dur-${beat}`}
+                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                  className={`pointer-events-none absolute top-1/2 h-3 -translate-y-1/2 rounded-full border transition-colors ${
+                    isMatched
+                      ? 'border-emerald-400/35 bg-emerald-400/18'
+                      : 'border-[#D6B370]/30 bg-[#D6B370]/12'
+                  }`}
+                />
+              );
+            })}
 
           {/* Target Beat Nodes */}
           {question.targetBeats.map((beat) => {

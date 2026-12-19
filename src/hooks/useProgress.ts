@@ -83,7 +83,9 @@ export function useProgress() {
 
   const completeModule = useCallback(
     (module: ExerciseModule, accuracy: number, bonusXp = 0) => {
-      const stars = accuracy >= 95 ? 3 : accuracy >= 75 ? 2 : 1;
+      const passThreshold = module.passThreshold ?? 0;
+      const passed = !module.isExam || accuracy >= passThreshold;
+      const stars = !passed ? 0 : accuracy >= 95 ? 3 : accuracy >= 75 ? 2 : 1;
       const earnedXp = Math.round(module.xpReward * (accuracy / 100)) + bonusXp;
       const today = new Date().toISOString().slice(0, 10);
 
@@ -94,6 +96,7 @@ export function useProgress() {
         if (accuracy === 100) nextAchievements.add('perfect-score');
         if (module.kind === 'rhythm') nextAchievements.add('rhythm-king');
         if (module.kind === 'chord-builder') nextAchievements.add('chord-architect');
+        if (module.isExam && passed) nextAchievements.add('exam-graduate');
         if (module.id === 'daily-mix') nextAchievements.add('daily-hero');
 
         const skillGain = Math.round(8 + (accuracy / 100) * 10);
@@ -114,7 +117,7 @@ export function useProgress() {
           completedModules: {
             ...prev.completedModules,
             [module.id]: {
-              completed: true,
+              completed: Boolean(existing?.completed || passed),
               stars: Math.max(existing?.stars ?? 0, stars),
               bestAccuracy: Math.max(existing?.bestAccuracy ?? 0, accuracy),
               attempts: (existing?.attempts ?? 0) + 1,

@@ -50,14 +50,64 @@ export interface ChordBuilderQuestion {
   explanation: string;
 }
 
+export type RhythmFigureId = 'whole' | 'half' | 'quarter' | 'eighth' | 'rest';
+
+export interface RhythmFigureInfo {
+  id: RhythmFigureId;
+  name: string;
+  beatsLabel: string;
+  beats: number;
+  description: string;
+}
+
+export type TheoryVisual =
+  | {
+      type: 'staff-notes';
+      notes: string[];
+      caption?: string;
+    }
+  | {
+      type: 'rhythm-figures';
+      figures: RhythmFigureInfo[];
+      bpm?: number;
+      demoBeats?: number[];
+      demoDurations?: number[];
+      demoLabel?: string;
+      caption?: string;
+    }
+  | {
+      type: 'scale-strip';
+      notes: string[];
+      highlightNotes?: string[];
+      caption?: string;
+    }
+  | {
+      type: 'chord-preview';
+      chordSymbol: string;
+      chordName: string;
+      notes: string[];
+      caption?: string;
+    };
+
+export interface TheorySlide {
+  id: string;
+  tag: string;
+  title: string;
+  paragraphs: string[];
+  keyPoints?: string[];
+  visual?: TheoryVisual;
+}
+
 export interface RhythmQuestion {
   kind: 'rhythm';
   id: string;
   title: string;
   prompt: string;
   bpm: number;
-  /** Beats in 1-based quarter-note units within a 4-beat bar (e.g. [0, 1, 2, 3] or [0, 0.5, 1.5, 2, 3]) */
+  /** Beats in 0-based quarter-note units within a 4-beat bar (e.g. [0] whole, [0, 2] half, [0, 1, 2, 3] quarters) */
   targetBeats: number[];
+  /** Optional duration in beats for each targetBeat (e.g. [4] for whole note, [2, 2] for two half notes) */
+  beatDurations?: number[];
   totalBeats: number; // usually 4
   explanation: string;
 }
@@ -101,6 +151,12 @@ export type ExerciseQuestion =
 
 export interface ExerciseModule {
   id: string;
+  moduleId?: string;
+  chapterNumber?: number;
+  chapterBadge?: string;
+  isExam?: boolean;
+  passThreshold?: number;
+  focusLabel?: string;
   title: string;
   subtitle: string;
   description: string;
@@ -110,7 +166,25 @@ export interface ExerciseModule {
   isPro: boolean;
   xpReward: number;
   estimatedMinutes: number;
+  theory?: TheorySlide[];
   questions: ExerciseQuestion[];
+}
+
+export interface ScaleModule {
+  id: string;
+  number: number;
+  badge: string;
+  title: string;
+  keySignature: string;
+  scaleNotes: string[];
+  highlightNotes?: string[];
+  tagline: string;
+  description: string;
+  difficulty: DifficultyId;
+  accentColor: string;
+  tierLabel: string;
+  isPro: boolean;
+  lessons: ExerciseModule[];
 }
 
 export interface DifficultyLevelMeta {

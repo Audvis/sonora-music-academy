@@ -288,9 +288,9 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
       } ${onReplay ? 'cursor-pointer hover:border-[#D6B370]/45' : ''}`}
     >
       {title && (
-        <div className="mb-1 flex w-full items-center justify-between gap-2 px-1">
+        <div className="mb-1.5 flex w-full flex-col items-start gap-0.5 px-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <span
-            className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
+            className={`whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] ${
               status === 'correct'
                 ? 'text-emerald-400'
                 : status === 'wrong'
@@ -300,7 +300,7 @@ export const MelodyStaff: React.FC<MelodyStaffProps> = ({
           >
             {title}
           </span>
-          <span className="text-[11px] text-zinc-500">
+          <span className="text-[11px] text-zinc-500 sm:text-right">
             Haz clic en una nota para escucharla
           </span>
         </div>
